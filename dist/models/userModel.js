@@ -37,6 +37,7 @@ exports.TTP_VOICE_NAMES = exports.TTP_GENDERS = void 0;
 const mongoose_1 = __importStar(require("mongoose"));
 const badge_1 = require("../enums/badge");
 const admin_1 = require("../enums/admin");
+const chatRequest_1 = require("../enums/chatRequest");
 var TTP_GENDERS;
 (function (TTP_GENDERS) {
     TTP_GENDERS["male"] = "male";
@@ -153,6 +154,12 @@ const UserSchema = new mongoose_1.Schema({
     // can verify only one account.
     verifiedPhone: { type: String, unique: true, sparse: true },
     phone_code: { type: PhoneCodeSchema, select: false, default: undefined },
+    // Who may send this user chat requests; they change it in settings.
+    chatRequestsFrom: {
+        type: String,
+        enum: Object.values(chatRequest_1.ChatRequestsFrom),
+        default: chatRequest_1.ChatRequestsFrom.everyone,
+    },
     lastActive: { type: Date, default: Date.now, index: true },
     // ---- Admin console ----
     // `admin` (boolean) above is legacy; `role` is the source of truth.

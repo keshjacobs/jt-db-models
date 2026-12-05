@@ -70,6 +70,7 @@ export { MESSAGE_EMOJIS } from "./models/messageModel";
 export { TTP_GENDERS, TTP_VOICE_NAMES } from "./models/userModel";
 export { ActivityType, ActivityTargetModel } from "./enums/activityLog";
 export { WithdrawalStatus } from "./enums/withdrawal";
+export { ChatRequestsFrom } from "./enums/chatRequest";
 export {
 	UserRoles,
 	ADMIN_ROLES,
