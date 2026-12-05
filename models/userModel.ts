@@ -1,6 +1,7 @@
 import mongoose, { Schema, Document, Types } from "mongoose";
 import { BadgeLevels } from "../enums/badge";
 import { AccountStatus, UserRoles } from "../enums/admin";
+import { ChatRequestsFrom } from "../enums/chatRequest";
 
 export enum TTP_GENDERS {
   male = "male",
@@ -63,6 +64,7 @@ export interface IUser extends Document {
     sendCount: number;
     sendWindowStart: Date;
   };
+  chatRequestsFrom: ChatRequestsFrom;
   referralCode?: string;
   referredBy?: Types.ObjectId;
   referralRewardedUntil?: Date | null;
@@ -198,6 +200,12 @@ const UserSchema: Schema = new Schema(
     // can verify only one account.
     verifiedPhone: { type: String, unique: true, sparse: true },
     phone_code: { type: PhoneCodeSchema, select: false, default: undefined },
+    // Who may send this user chat requests; they change it in settings.
+    chatRequestsFrom: {
+      type: String,
+      enum: Object.values(ChatRequestsFrom),
+      default: ChatRequestsFrom.everyone,
+    },
     lastActive: { type: Date, default: Date.now, index: true },
 
     // ---- Admin console ----
