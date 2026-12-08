@@ -3,3 +3,7 @@ export declare enum ChatRequestStatus {
     approved = "approved",
     declined = "declined"
 }
+export declare enum ChatRequestsFrom {
+    everyone = "everyone",
+    following = "following"
+}

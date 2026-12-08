@@ -1,5 +1,6 @@
 import mongoose, { Document, Types } from "mongoose";
 import { AccountStatus, UserRoles } from "../enums/admin";
+import { ChatRequestsFrom } from "../enums/chatRequest";
 export declare enum TTP_GENDERS {
     male = "male",
     female = "female"
@@ -59,6 +60,7 @@ export interface IUser extends Document {
         sendCount: number;
         sendWindowStart: Date;
     };
+    chatRequestsFrom: ChatRequestsFrom;
     referralCode?: string;
     referredBy?: Types.ObjectId;
     referralRewardedUntil?: Date | null;
