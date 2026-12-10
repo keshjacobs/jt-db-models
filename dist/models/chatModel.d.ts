@@ -7,6 +7,7 @@ export interface IChat extends Document {
         user: mongoose.Types.ObjectId | IUser;
         admin: boolean;
         accepted: boolean;
+        lastReadAt?: Date;
     }[];
     idemKey: string;
     groupRequestId?: any;
