@@ -10,6 +10,9 @@ export interface IChat extends Document {
     user: mongoose.Types.ObjectId | IUser;
     admin: boolean;
     accepted: boolean;
+    // When this member last had the chat open. Messages from others created
+    // after it (and not yet played by them) count as unread in their inbox.
+    lastReadAt?: Date;
   }[];
   idemKey: string;
   groupRequestId?: any;
@@ -37,6 +40,7 @@ const ChatSchema = new Schema(
         user: { type: Schema.Types.ObjectId, ref: "Users" },
         admin: { type: Boolean },
         accepted: { type: Boolean },
+        lastReadAt: { type: Date },
       },
     ],
     idemKey: { type: String, unique: true },

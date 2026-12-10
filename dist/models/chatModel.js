@@ -42,6 +42,7 @@ const ChatSchema = new mongoose_1.Schema({
             user: { type: mongoose_1.Schema.Types.ObjectId, ref: "Users" },
             admin: { type: Boolean },
             accepted: { type: Boolean },
+            lastReadAt: { type: Date },
         },
     ],
     idemKey: { type: String, unique: true },
